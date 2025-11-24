@@ -187,7 +187,7 @@ func (b *BackendSpanExporter) Export(ctx context.Context, items []any) error {
 		response, err := b.client.Do(request)
 
 		if err != nil {
-			Logger().Warn("[non-fatal] Tracing: request failed", slog.String("error", err.Error()))
+			// Logger().Warn("[non-fatal] Tracing: request failed", slog.String("error", err.Error()))
 		} else {
 			// If the response is successful, break out of the loop
 			if response.StatusCode < 300 {
@@ -213,12 +213,12 @@ func (b *BackendSpanExporter) Export(ctx context.Context, items []any) error {
 			_ = response.Body.Close()
 
 			// For 5xx or other unexpected codes, treat it as transient and retry
-			Logger().Warn("[non-fatal] Tracing: server error, retrying.", slog.Int("statusCode", response.StatusCode))
+			// Logger().Warn("[non-fatal] Tracing: server error, retrying.", slog.Int("statusCode", response.StatusCode))
 		}
 
 		//# If we reach here, we need to retry or give up
 		if attempt >= b.MaxRetries {
-			Logger().Error("[non-fatal] Tracing: max retries reached, giving up on this batch.")
+			// Logger().Error("[non-fatal] Tracing: max retries reached, giving up on this batch.")
 			return nil
 		}
 
